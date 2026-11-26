@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241044">
+<title>ClubTreasury | Bendahari Kelab</title>
+<style>
+:root{--ink:#241b35;--muted:#756d83;--purple:#6d3bd1;--pink:#ee6aa7;--gold:#f5c86a;--line:#eee8f5;--paper:#fff;--bg:#f7f3fb;--green:#18865d;--red:#c44d68}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 8%,#f9d9eb 0,transparent 28%),radial-gradient(circle at 92% 20%,#d9d0ff 0,transparent 30%),linear-gradient(135deg,#fbf7ff,#f3f0fa 55%,#fff7ef);min-height:100vh}
+header{padding:30px 5vw 58px;color:white;background:linear-gradient(115deg,#21103f,#5730a4 55%,#a64c91);position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff30;border-radius:50%;right:-90px;top:-190px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
+.top{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;z-index:1}
+.brand{font-weight:850;letter-spacing:.3px;font-size:19px}.brand span{color:#ffd98b}
+.tag{font-size:12px;color:#e9dafa;border:1px solid #ffffff35;border-radius:30px;padding:8px 13px}
+.hero{max-width:1200px;margin:35px auto 0;position:relative;z-index:1}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#f6d58e;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{color:#e7dff2;max-width:560px;margin:0;font-size:15px}
+main{max-width:1200px;margin:-27px auto 60px;padding:0 22px;position:relative;z-index:2}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:#ffffffed;border:1px solid #ffffff;border-radius:18px;box-shadow:0 12px 35px #34204c0d}
+.card{padding:18px}.card small{display:block;color:var(--muted);font-weight:650;font-size:12px}.card strong{display:block;font-size:25px;margin-top:7px;letter-spacing:-.6px}.card .hint{font-size:11px;color:#92899d;margin-top:4px}
+.layout{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(280px,.85fr);gap:17px;margin-top:18px}.panel{padding:22px}.panel h2{font-size:17px;margin:0 0 5px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:130px}.field label{font-size:11px;font-weight:750;color:#625970}input,select{width:100%;border:1px solid #e6deee;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);background:#fff;outline:none}input:focus,select:focus{border-color:#9c7be0;box-shadow:0 0 0 3px #9c7be01c}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:.18s}button:hover{transform:translateY(-1px);filter:brightness(.98)}.primary{background:linear-gradient(110deg,#7040d4,#a34baf);color:white}.soft{background:#f1eafb;color:#6036ae}.danger{background:#fff0f2;color:#b83e5c}.success{background:#e6f7ef;color:#14774f}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}.toolbar input{max-width:260px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px}th{text-align:left;color:#82788f;font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #f2edf6;font-size:12px}tbody tr:hover{background:#fcfaff}.name{font-weight:750}.muted{color:#958ca0;font-size:11px}.paid{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800}.paid.yes{background:#e5f6ed;color:#14774f}.paid.no{background:#fff0f2;color:#b83e5c}.check{width:17px;height:17px;accent-color:#7040d4;cursor:pointer}.actions{display:flex;gap:5px}.actions button{padding:7px 9px;font-size:10px}
+.side-stack{display:grid;gap:17px;align-content:start}.progress{height:10px;background:#eee8f5;border-radius:30px;overflow:hidden;margin:13px 0 8px}.progress div{height:100%;background:linear-gradient(90deg,#7140d5,#ed70a8);width:0;transition:.3s}.statline{display:flex;justify-content:space-between;font-size:12px}.mini-list{display:grid;gap:10px}.mini-item{display:flex;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12px}.mini-item:last-child{border:0;padding:0}.amount{font-weight:800}.notice{font-size:11px;color:#776e83;line-height:1.6;background:#f8f4fc;border-radius:11px;padding:12px;margin-top:12px}
+.expense-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.expense-form .wide{grid-column:1/-1}.expense-list{margin-top:14px}.empty{text-align:center;color:#9990a4;padding:23px;font-size:12px}
+footer{text-align:center;color:#91879d;font-size:11px;padding:0 15px 28px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{margin-top:25px}}
+@media(max-width:480px){header{padding:22px 20px 52px}.top{align-items:flex-start}.tag{font-size:10px}.hero p{font-size:13px}main{padding:0 13px}.cards{gap:9px}.card{padding:14px}.card strong{font-size:21px}.panel{padding:17px}.row .field{min-width:100%}.row .primary{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">✦ Club<span>Treasury</span></div><div class="tag">CLUB FINANCE • SIMPLE & ORGANIZED</div></div>
+  <div class="hero"><div class="eyebrow">DASHBOARD BENDAHARI</div><h1>Urus kewangan kelab,<br>lebih mudah & tersusun.</h1><p>Rekod kutipan, pantau bayaran baju, dan semak aliran tunai kelab dalam satu tempat.</p></div>
+</header>
+<main>
+  <section class="cards">
+    <div class="card"><small>Jumlah kutipan baju</small><strong id="collected">RM 0.00</strong><div class="hint">Bayaran yang telah diterima</div></div>
+    <div class="card"><small>Belum dibayar</small><strong id="outstanding">RM 0.00</strong><div class="hint">Baki kutipan yang belum diterima</div></div>
+    <div class="card"><small>Ahli berdaftar</small><strong id="members">0</strong><div class="hint">Jumlah nama dalam senarai</div></div>
+    <div class="card"><small>Baki tunai kelab</small><strong id="balance">RM 0.00</strong><div class="hint">Kutipan baju + pendapatan − perbelanjaan</div></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <h2>👕 Kutipan Bayaran Baju</h2><p class="sub">Tambah nama ahli. Tandakan kotak apabila bayaran telah diterima.</p>
+      <div class="row">
+        <div class="field"><label>Nama ahli</label><input id="memberName" placeholder="Contoh: Aina"></div>
+        <div class="field"><label>Saiz baju</label><select id="shirtSize"><option value="">Pilih saiz</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>Lain-lain</option></select></div>
+        <div class="field"><label>Jumlah (RM)</label><input id="shirtPrice" type="number" min="0" step="0.01" placeholder="Contoh: 35"></div>
+        <button class="primary" id="addMember">+ Tambah nama</button>
+      </div>
+      <div class="toolbar"><input id="search" placeholder="Cari nama ahli..."><div class="muted" id="countLabel">0 ahli</div></div>
+      <div class="table-wrap"><table><thead><tr><th>Nama ahli</th><th>Saiz</th><th>Jumlah</th><th>Bayaran diterima?</th><th>Tindakan</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+      <div class="notice">💡 <b>Tip:</b> Tick pada ruangan bayaran selepas wang diterima. Rekod disimpan secara automatik pada browser/peranti ini.</div>
+    </section>
+    <aside class="side-stack">
+      <section class="panel">
+        <h2>📊 Status kutipan baju</h2><p class="sub">Kemajuan kutipan semasa</p>
+        <div class="statline"><span>Ahli telah bayar</span><b id="paidCount">0 / 0</b></div><div class="progress"><div id="progressBar"></div></div>
+        <div class="statline"><span>Peratus kutipan</span><b id="progressText">0%</b></div>
+        <div class="notice">Jumlah kutipan dikira berdasarkan ahli yang telah ditandakan sebagai sudah bayar.</div>
+      </section>
+      <section class="panel">
+        <h2>💰 Pendapatan & perbelanjaan lain</h2><p class="sub">Rekod duit masuk atau keluar selain kutipan baju.</p>
+        <div class="expense-form">
+          <div class="field wide"><label>Butiran transaksi</label><input id="txDesc" placeholder="Contoh: Jualan amal / Beli hadiah"></div>
+          <div class="field"><label>Jenis</label><select id="txType"><option value="income">Pendapatan (+)</option><option value="expense">Perbelanjaan (−)</option></select></div>
+          <div class="field"><label>Jumlah (RM)</label><input id="txAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+          <button class="primary wide" id="addTx">Simpan transaksi</button>
+        </div>
+        <div class="expense-list" id="txRows"><div class="empty">Belum ada transaksi.</div></div>
+      </section>
+      <section class="panel">
+        <h2>📁 Laporan & sandaran</h2><p class="sub">Muat turun rekod untuk simpanan atau laporan bendahari.</p>
+        <div class="mini-list">
+          <div class="mini-item"><span>Senarai ahli & status baju</span><button class="soft" id="exportMembers">Export CSV</button></div>
+          <div class="mini-item"><span>Rekod pendapatan/perbelanjaan</span><button class="soft" id="exportTx">Export CSV</button></div>
+          <div class="mini-item"><span>Semua data aplikasi</span><button class="soft" id="backup">Backup JSON</button></div>
+          <div class="mini-item"><span>Pulihkan backup JSON</span><label class="soft" style="padding:7px 9px;border-radius:10px;font-size:10px;font-weight:750;cursor:pointer">Import JSON<input id="restore" type="file" accept=".json,application/json" hidden></label></div>
+        </div>
+        <div class="notice">⚠️ Data disimpan dalam browser yang digunakan. Export/backup secara berkala dan jangan clear browser data sebelum membuat backup. Untuk penggunaan ramai-ramai atau akses dari beberapa telefon, sambungkan aplikasi kepada pangkalan data seperti Firebase/Supabase.</div>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer>ClubTreasury • Sistem pengurusan kewangan kelab • Versi 1.0</footer>
+<script>
+const KEY='clubTreasury_v1';
+let data={members:[],transactions:[]};
+const $=id=>document.getElementById(id);
+const money=n=>'RM '+Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.members)&&Array.isArray(saved.transactions))data=saved}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const total=data.members.reduce((s,m)=>s+Number(m.price||0),0),paid=data.members.filter(m=>m.paid),got=paid.reduce((s,m)=>s+Number(m.price||0),0),due=total-got;
+ const otherIn=data.transactions.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0),out=data.transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
+ $('collected').textContent=money(got);$('outstanding').textContent=money(due);$('members').textContent=data.members.length;$('balance').textContent=money(got+otherIn-out);
+ $('paidCount').textContent=paid.length+' / '+data.members.length;let pct=total?Math.round(got/total*100):0;$('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'%';
+ const q=$('search').value.toLowerCase();let list=data.members.map((m,i)=>({...m,index:i})).filter(m=>m.name.toLowerCase().includes(q));
+ $('countLabel').textContent=list.length+' ahli';$('memberRows').innerHTML=list.length?list.map(m=>`<tr><td><div class="name">${esc(m.name)}</div><div class="muted">${m.date||''}</div></td><td>${esc(m.size||'—')}</td><td>${money(m.price)}</td><td><label style="display:flex;align-items:center;gap:7px"><input class="check" type="checkbox" data-paid="${m.index}" ${m.paid?'checked':''}><span class="paid ${m.paid?'yes':'no'}">${m.paid?'✓ Sudah bayar':'Belum bayar'}</span></label></td><td><div class="actions"><button class="soft" data-edit="${m.index}">Edit</button><button class="danger" data-del="${m.index}">Padam</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Tiada nama. Tambah ahli pertama anda di atas.</td></tr>';
+ $('txRows').innerHTML=data.transactions.length?data.transactions.slice().reverse().map((t,rev)=>{let i=data.transactions.length-1-rev;return `<div class="mini-item"><span><b>${esc(t.desc)}</b><br><span class="muted">${t.date}</span></span><span style="text-align:right"><b class="amount" style="color:${t.type==='income'?'#18865d':'#c44d68'}">${t.type==='income'?'+':'−'}${money(t.amount)}</b><br><button class="danger" data-txdel="${i}">Padam</button></span></div>`}).join(''):'<div class="empty">Belum ada transaksi.</div>';
+}
+function csv(filename,rows){const content='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8;'}));a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
+$('addMember').onclick=()=>{let name=$('memberName').value.trim(),price=Number($('shirtPrice').value);if(!name){alert('Sila masukkan nama ahli.');$('memberName').focus();return}if($('shirtPrice').value===''||price<0||!Number.isFinite(price)){alert('Sila masukkan jumlah bayaran yang sah.');return}data.members.push({name,size:$('shirtSize').value,price,paid:false,date:new Date().toLocaleDateString('ms-MY')});$('memberName').value='';$('shirtSize').value='';$('shirtPrice').value='';save()};
+$('memberName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addMember').click()});
+$('search').oninput=render;
+$('memberRows').onchange=e=>{if(e.target.dataset.paid!==undefined){data.members[+e.target.dataset.paid].paid=e.target.checked;save()}};
+$('memberRows').onclick=e=>{let edit=e.target.dataset.edit,del=e.target.dataset.del;if(edit!==undefined){let m=data.members[+edit],name=prompt('Nama ahli:',m.name);if(name===null)return;if(!name.trim()){alert('Nama tidak boleh kosong.');return}let price=prompt('Jumlah bayaran (RM):',m.price);if(price===null)return;if(!Number.isFinite(Number(price))||Number(price)<0){alert('Jumlah tidak sah.');return}let size=prompt('Saiz baju:',m.size||'');if(size===null)return;Object.assign(m,{name:name.trim(),price:Number(price),size:size.trim()});save()}if(del!==undefined&&confirm('Padam rekod ahli ini?')){data.members.splice(+del,1);save()}};
+$('addTx').onclick=()=>{let desc=$('txDesc').value.trim(),amount=Number($('txAmount').value);if(!desc||$('txAmount').value===''||!Number.isFinite(amount)||amount<=0){alert('Masukkan butiran dan jumlah transaksi yang sah.');return}data.transactions.push({desc,amount,type:$('txType').value,date:new Date().toLocaleDateString('ms-MY')});$('txDesc').value='';$('txAmount').value='';save()};
+$('txRows').onclick=e=>{let i=e.target.dataset.txdel;if(i!==undefined&&confirm('Padam transaksi ini?')){data.transactions.splice(+i,1);save()}};
+$('exportMembers').onclick=()=>csv('rekod-bayaran-baju.csv',[['Nama','Saiz','Jumlah RM','Status','Tarikh Direkod'],...data.members.map(m=>[m.name,m.size,m.price,m.paid?'Sudah bayar':'Belum bayar',m.date])]);
+$('exportTx').onclick=()=>csv('rekod-transaksi-kelab.csv',[['Butiran','Jenis','Jumlah RM','Tarikh'],...data.transactions.map(t=>[t.desc,t.type==='income'?'Pendapatan':'Perbelanjaan',t.amount,t.date])]);
+$('backup').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='backup-clubtreasury.json';a.click();URL.revokeObjectURL(url)};
+$('restore').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.members)||!Array.isArray(parsed.transactions))throw Error();if(confirm('Import akan menggantikan semua data semasa. Teruskan?')){data=parsed;save();alert('Backup berjaya dipulihkan.')}}catch(err){alert('Fail backup tidak sah.')}e.target.value=''};
+load();render();
+</script>
+</body>
+</html>
